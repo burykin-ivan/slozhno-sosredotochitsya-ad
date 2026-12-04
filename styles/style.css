@@ -84,9 +84,10 @@
   pointer-events: none;
 }
 
-.header__title {
+.header__title,
+.footer__title {
   color: var(--title-color);
-  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-size: min(clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem), 33cqi);
   line-height: 0.825;
   text-shadow: 4px 4px 0 var(--accent-color);
 }
@@ -145,6 +146,29 @@
 .content-card__title_regular {
   font-weight: 400;
 }
+.gallery,
+.gallery__images {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__title {
+  font-size: inherit;
+}
+
+.gallery__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.footer {
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  min-block-size: 668px;
+  block-size: 100vh;
+  padding: var(--page-padding);
+}
 
 @media (width >= 768px) {
   .header {
@@ -178,6 +202,44 @@
 .content-section_wide > .content-section__cards {
   grid-column: 1 / -1;
 }
+.gallery,
+.gallery__images {
+  gap: 20px;
+}
+
+.gallery__images {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "sunset sunset ice-cream"
+    "tape   books  ice-cream"
+    "tape   street street";
+}
+
+.gallery__image {
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.gallery__image_sunset {
+  grid-area: sunset;
+}
+
+.gallery__image_ice-cream {
+  grid-area: ice-cream;
+}
+
+.gallery__image_tape {
+  grid-area: tape;
+}
+
+.gallery__image_books {
+  grid-area: books;
+}
+
+.gallery__image_street {
+  grid-area: street;
+}
+
 }
 
 @media (width >= 1024px) {

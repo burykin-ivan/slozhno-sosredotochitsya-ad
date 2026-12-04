@@ -12,6 +12,7 @@
   min-block-size: 668px;
   block-size: 100vh;
   padding: var(--page-padding);
+  container-type: inline-size;
 }
 
 .decorated-zone {
@@ -184,13 +185,21 @@
   .header {
     --page-padding: 20px;
     min-block-size: 768px;
-    container-type: inline-size;
   }
 
   .header__title {
-    margin-inline-start: calc(-1 * var(--page-padding));
-    font-size: min(clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem), 33cqi);
-  }
+  margin-inline-start: calc(-1 * var(--page-padding));
+}
+
+.header__title,
+.footer__title {
+  font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+}
+
+.footer {
+  --page-padding: 20px;
+  min-block-size: 768px;
+}
 
   .header__description {
     justify-self: end;

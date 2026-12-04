@@ -23,7 +23,7 @@
   position: absolute;
   inline-size: 25px;
   block-size: 25px;
-  border: solid var(--accent-color);
+  border: solid var(--control-color);
   content: "";
   pointer-events: none;
 }
@@ -46,6 +46,7 @@
   inset-inline-end: calc(var(--page-padding) + 28px);
   color: var(--accent-color);
   line-height: 25px;
+  display: var(--rec-display);
 }
 
 .header__rec::after {
@@ -74,9 +75,18 @@
   padding: 0 13px;
   border: 1px solid transparent;
   background-color: transparent;
-  color: var(--accent-color);
+  color: var(--control-color);
   text-transform: lowercase;
   cursor: pointer;
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--control-hover-color);
+}
+
+.header__theme-menu-button:focus-visible {
+  outline: none;
+  border-block-end-color: currentColor;
 }
 
 .header__theme-menu-button_active {
@@ -124,7 +134,7 @@
 }
 
 .content-section__title {
-  color: var(--accent-color);
+  color: var(--section-title-color);
 }
 
 .content-card__text {
